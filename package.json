@@ -1,0 +1,17 @@
+{
+  "name": "ai-coding-package",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project init template: agent-centric scaffold, skill pins, and handoff to feature planning",
+  "scripts": {
+    "init": "node scripts/init.js",
+    "validate": "node scripts/validate.js",
+    "sync-readme": "node scripts/sync-readme.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

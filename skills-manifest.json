@@ -1,0 +1,16 @@
+{
+  "skillsRepo": "YOUR_ORG/YOUR_SKILLS_REPO",
+  "skillsRepoEnv": "SKILLS_REPO_URL",
+  "core": [
+    "project-init",
+    "feature-planning",
+    "domain-modeling",
+    "to-spec",
+    "to-tickets",
+    "implement",
+    "tdd",
+    "code-review",
+    "writing-for-agents"
+  ],
+  "notes": "Set SKILLS_REPO_URL (owner/repo) or replace skillsRepo when your skills repo is published. Init installs missing skills with: npx skills add <repo>@<skill> -g -y"
+}
