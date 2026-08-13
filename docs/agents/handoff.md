@@ -1,6 +1,6 @@
 # Project init ↔ feature planning handoff
 
-This document is the contract for the future skills repo (`project-init` and `feature-planning` skills). The Node scripts in this template are the mechanical source of truth for scaffolding and validation.
+This document is the contract for the future skills repo (`project-init` and `feature-planning` skills). The Python scripts in this template are the mechanical source of truth for scaffolding and validation.
 
 ## Source of truth
 
@@ -9,7 +9,7 @@ This document is the contract for the future skills repo (`project-init` and `fe
 | `project-init.yaml` | **Source of truth** for project metadata and init decisions |
 | `README.md` | Generated/synced view of the YAML (never edit as authority) |
 | `skills-manifest.json` | Pins core skill names + skills repo locator |
-| `docs/agents/issue-tracker.md` | Where tickets live (written by `npm run init`) |
+| `docs/agents/issue-tracker.md` | Where tickets live (written by `python scripts/init.py`) |
 | `docs/agents/domain.md` | Domain doc layout (single-context) |
 | `AGENTS.md` | Agent entrypoint + skills block |
 
@@ -27,18 +27,18 @@ success_criteria: []  # required, ≥1 item
 tech_stack: TBD       # string or list; TBD allowed through init
 ```
 
-Validation is implemented in `scripts/validate.js` (`npm run validate`). It does **not** flip `status`.
+Validation is implemented in `scripts/validate.py` (`python scripts/validate.py`). It does **not** flip `status`.
 
 ## README sync contract
 
 `/project-init` (skills repo) must:
 
 1. Interview the user and write `project-init.yaml`
-2. Run `npm run validate` (or equivalent Node invoke of `scripts/validate.js`)
+2. Run `python scripts/validate.py`
 3. On success, set `status: ready-for-planning` in the YAML
 4. Regenerate `README.md` from the YAML
 
-Local equivalent without the skill: edit YAML, then `npm run sync-readme`, then `npm run validate`. The generator lives in `scripts/lib.js` (`generateReadme`) and is also used by `npm run sync-readme`.
+Local equivalent without the skill: edit YAML, then `python scripts/sync_readme.py`, then `python scripts/validate.py`. The generator lives in `scripts/lib.py` (`generate_readme`) and is also used by `python scripts/sync_readme.py`.
 
 Required README sections (produced by the generator):
 
@@ -62,7 +62,7 @@ Required README sections (produced by the generator):
 
 Before any planning or coding work:
 
-1. Run `npm run validate`
+1. Run `python scripts/validate.py`
 2. Load `project-init.yaml` and require `status: ready-for-planning`
 3. If either check fails: **refuse**, tell the user to finish `/project-init`, and stop
 4. If both pass: acknowledge handoff and proceed with feature planning (full workflow may be implemented later)
@@ -74,7 +74,7 @@ Developer-facing install guide (Matt global + Path A/B): [`skill-setup.md`](skil
 - Manifest: `skills-manifest.json`
 - Install target: `~/.agents/skills` (global)
 - Locator: `SKILLS_REPO_URL` env var overrides `skillsRepo` in the manifest
-- Until the skills repo is published, `skillsRepo` stays a placeholder (`YOUR_ORG/YOUR_SKILLS_REPO`); `npm run init` **degrades gracefully** and does not fail the scaffold
+- Until the skills repo is published, `skillsRepo` stays a placeholder (`YOUR_ORG/YOUR_SKILLS_REPO`); `python scripts/init.py` **degrades gracefully** and does not fail the scaffold
 - Recommended order: Matt Pocock skills (`npx skills@latest add mattpocock/skills -g`) first, then pinned skills via init (pinned wins name overlaps)
 
 Core pins (v1):
@@ -91,6 +91,6 @@ Core pins (v1):
 
 ## Idempotency
 
-- `npm run init` is safe to re-run: creates missing files, installs missing skills
+- `python scripts/init.py` is safe to re-run: creates missing files, installs missing skills
 - `--force` overwrites scaffold docs / README / empty YAML stub
 - Filled `project-init.yaml` is never clobbered by init (even with `--force`)

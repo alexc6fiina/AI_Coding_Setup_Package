@@ -1,4 +1,9 @@
-node_modules/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
 .scratch/
 *.log
 .DS_Store
+
+node_modules/

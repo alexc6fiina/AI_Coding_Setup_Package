@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-coding-package"
+version = "0.1.0"
+description = "Project init template: agent-centric scaffold, skill pins, and handoff to feature planning"
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+]
+
+[tool.setuptools]
+packages = []

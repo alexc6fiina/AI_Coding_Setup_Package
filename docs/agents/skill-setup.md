@@ -2,11 +2,12 @@
 
 Core agent skills are **not** vendored in this template. They install globally into `~/.agents/skills`.
 
-Install order matters: install **Matt Pocock skills first**, then pinned skills via `npm run init`, so overlapping skill names resolve to your pinned set for init/planning.
+Install order matters: install **Matt Pocock skills first**, then pinned skills via `python scripts/init.py`, so overlapping skill names resolve to your pinned set for init/planning.
 
 ## Prerequisites
 
-- Node.js 18+
+- Python 3.10+
+- Node.js (only for `npx skills` installs)
 - This template cloned (not ZIP)
 
 ## 1. Recommended: Matt Pocock skills (global)
@@ -23,7 +24,7 @@ Skip this step if you already installed Matt’s skills globally on this machine
 
 ### In this template: skip `/setup-matt-pocock-skills`
 
-`npm run init` already configures what that setup skill would ask about:
+`python scripts/init.py` already configures what that setup skill would ask about:
 
 - Issue tracker → `docs/agents/issue-tracker.md`
 - Domain layout → `docs/agents/domain.md` (+ `CONTEXT.md` / `docs/adr/`)
@@ -45,14 +46,14 @@ Point init at your published skills repo (`owner/repo`), then run init so missin
 
 ```powershell
 $env:SKILLS_REPO_URL = "your-org/your-skills-repo"
-npm run init
+python scripts/init.py
 ```
 
 **bash:**
 
 ```bash
 export SKILLS_REPO_URL="your-org/your-skills-repo"
-npm run init
+python scripts/init.py
 ```
 
 Or permanently replace the placeholder in `skills-manifest.json`:
@@ -74,17 +75,17 @@ Already-installed skills are skipped. Re-run is safe.
 If `skillsRepo` is still `YOUR_ORG/YOUR_SKILLS_REPO` and `SKILLS_REPO_URL` is unset:
 
 ```bash
-npm run init
+python scripts/init.py
 ```
 
-Scaffold still succeeds; pinned skills are not installed. `npm run validate` may warn about missing pinned skills — schema/docs checks can still pass.
+Scaffold still succeeds; pinned skills are not installed. `python scripts/validate.py` may warn about missing pinned skills — schema/docs checks can still pass.
 
-When a skills repo is available later, set `SKILLS_REPO_URL` (or edit the manifest) and re-run `npm run init`.
+When a skills repo is available later, set `SKILLS_REPO_URL` (or edit the manifest) and re-run `python scripts/init.py`.
 
 ### Skip skill installs
 
 ```bash
-npm run init -- --skip-skills
+python scripts/init.py --skip-skills
 ```
 
 ## Core skills (v1)
@@ -106,7 +107,7 @@ Pinned in `skills-manifest.json`:
 ## Verify
 
 ```bash
-npm run validate
+python scripts/validate.py
 ```
 
 Install dir:
@@ -117,11 +118,11 @@ Install dir:
 ## After skills are installed
 
 1. In your agent, run `/project-init`
-2. Run `npm run validate`
+2. Run `python scripts/validate.py`
 3. When `project-init.yaml` has `status: ready-for-planning`, run `/feature-planning`
 
 See [`handoff.md`](handoff.md) for the init ↔ planning contract.
 
 ## New projects on the same machine
 
-Global skills are shared. For another clone of this template: run `npm install` + `npm run init` (already-installed skills are skipped), skip the Matt install if you already did `-g` once, then run `/project-init` for that project’s YAML.
+Global skills are shared. For another clone of this template: run `pip install -e .` + `python scripts/init.py` (already-installed skills are skipped), skip the Matt install if you already did `-g` once, then run `/project-init` for that project’s YAML.

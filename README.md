@@ -2,22 +2,22 @@
 
 Template for **project init**: agent infrastructure and required project decisions before any feature coding.
 
-> `project-init.yaml` is the source of truth. After you fill it, regenerate this file with `npm run sync-readme` or `/project-init`.
+> `project-init.yaml` is the source of truth. After you fill it, regenerate this file with `python scripts/sync_readme.py` or `/project-init`.
 
 ## Initial setup
 
-1. `npm install`
+1. `pip install -e .`
 2. **Recommended:** install Matt Pocock skills globally (once per machine):
    ```bash
    npx skills@latest add mattpocock/skills -g
    ```
-   In this template, skip `/setup-matt-pocock-skills` — `npm run init` already writes tracker/domain docs.
+   In this template, skip `/setup-matt-pocock-skills` — `python scripts/init.py` already writes tracker/domain docs.
 3. Optionally set `SKILLS_REPO_URL` (or edit `skills-manifest.json`) if you have a published skills repo, then:
    ```bash
-   npm run init
+   python scripts/init.py
    ```
 4. In your agent, run `/project-init` — fill `project-init.yaml`, sync this README, validate, set `status: ready-for-planning`
-5. Run `npm run validate`, then `/feature-planning` only when status is `ready-for-planning`
+5. Run `python scripts/validate.py`, then `/feature-planning` only when status is `ready-for-planning`
 
 Full Path A/B detail, verify steps, and new-project notes: [`docs/agents/skill-setup.md`](docs/agents/skill-setup.md).
 
@@ -33,9 +33,9 @@ Full Path A/B detail, verify steps, and new-project notes: [`docs/agents/skill-s
 
 | Command | Purpose |
 | --- | --- |
-| `npm run init` | Scaffold dirs/docs, install missing skills |
-| `npm run init -- --force` | Overwrite scaffold files (never clobbers filled YAML) |
-| `npm run validate` | Schema + docs + skills checks |
-| `npm run sync-readme` | Regenerate README from YAML |
+| `python scripts/init.py` | Scaffold dirs/docs, install missing skills |
+| `python scripts/init.py --force` | Overwrite scaffold files (never clobbers filled YAML) |
+| `python scripts/validate.py` | Schema + docs + skills checks |
+| `python scripts/sync_readme.py` | Regenerate README from YAML |
 
 See [`docs/agents/handoff.md`](docs/agents/handoff.md) for the full handoff contract.
