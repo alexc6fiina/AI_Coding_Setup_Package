@@ -86,6 +86,11 @@ def main(argv=None):
         data = loaded["data"] if loaded["ok"] else {"status": "init", "tech_stack": "TBD"}
         lib.write_text(lib.README_PATH, lib.generate_readme(data))
         push("✓ Synced README.md from project-init.yaml" if force else "✓ Wrote README.md")
+        rules_result = lib.sync_agent_rules(data)
+        if rules_result["action"] == "wrote":
+            push("✓ Synced .cursor/rules/project.mdc and .github/copilot-instructions.md")
+        else:
+            push("· Skipped editor rule files (agent_rules empty)")
     else:
         push("· Skipped README.md (exists; use --force or python scripts/sync_readme.py)")
 

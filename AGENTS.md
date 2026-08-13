@@ -12,6 +12,10 @@ Issues live as local markdown under `.scratch/`. See `docs/agents/issue-tracker.
 
 Single-context layout (`CONTEXT.md` + `docs/adr/`). See `docs/agents/domain.md`.
 
+### Project rules
+
+Agent coding rules from `project-init.yaml` (`agent_rules`). Synced into `.cursor/rules/` (Cursor) and `.github/copilot-instructions.md` (VS Code Copilot).
+
 ### Project init
 
 1. Run `python scripts/init.py` for scaffold + skill installs.

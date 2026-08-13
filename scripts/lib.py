@@ -29,6 +29,8 @@ AGENTS_PATH = ROOT / "AGENTS.md"
 ISSUE_TRACKER_PATH = ROOT / "docs" / "agents" / "issue-tracker.md"
 DOMAIN_PATH = ROOT / "docs" / "agents" / "domain.md"
 HANDOFF_PATH = ROOT / "docs" / "agents" / "handoff.md"
+CURSOR_RULES_PATH = ROOT / ".cursor" / "rules" / "project.mdc"
+COPILOT_INSTRUCTIONS_PATH = ROOT / ".github" / "copilot-instructions.md"
 
 ALLOWED_STATUSES = {"init", "ready-for-planning"}
 
@@ -94,6 +96,10 @@ def validate_project_init(data):
     success_criteria = data.get("success_criteria")
     if not is_string_array(success_criteria) or len(success_criteria) < 1:
         errors.append('"success_criteria" must be an array with at least one string')
+
+    agent_rules = data.get("agent_rules")
+    if agent_rules is not None and not is_string_array(agent_rules):
+        errors.append('"agent_rules" must be an array of strings when present')
 
     tech_stack = data.get("tech_stack")
     if tech_stack is None:
@@ -179,6 +185,7 @@ def generate_readme(data):
     scope_in = format_list(data.get("scope_in"))
     scope_out = format_list(data.get("scope_out"))
     success = format_list(data.get("success_criteria"))
+    agent_rules = format_list(data.get("agent_rules"))
     tech = format_tech_stack(data["tech_stack"]) if "tech_stack" in data and data["tech_stack"] is not None else "TBD"
     tech_overview = tech if isinstance(tech, str) and "\n" not in tech else "see below"
 
@@ -217,6 +224,12 @@ def generate_readme(data):
 
 {tech}
 
+## Agent rules
+
+{agent_rules}
+
+Always-apply copies live in `.cursor/rules/project.mdc` (Cursor) and `.github/copilot-instructions.md` (VS Code Copilot). Edit `agent_rules` in `project-init.yaml` and run `python scripts/sync_readme.py`.
+
 ## Project init workflow
 
 1. `pip install -e .`
@@ -229,6 +242,38 @@ Full skill install detail: `docs/agents/skill-setup.md`. Handoff contract: `docs
 """
 
 
+def generate_cursor_rules(rules):
+    bullets = "\n".join(f"- {item}" for item in rules)
+    return f"""---
+description: Project agent rules from project-init.yaml
+alwaysApply: true
+---
+
+# Project rules
+
+{bullets}
+"""
+
+
+def generate_copilot_instructions(rules):
+    bullets = "\n".join(f"- {item}" for item in rules)
+    return f"""# Project rules
+
+These instructions are generated from `project-init.yaml` (`agent_rules`). Edit the YAML and run `python scripts/sync_readme.py`.
+
+{bullets}
+"""
+
+
+def sync_agent_rules(data):
+    rules = data.get("agent_rules")
+    if not rules:
+        return {"action": "skipped"}
+    write_text(CURSOR_RULES_PATH, generate_cursor_rules(rules))
+    write_text(COPILOT_INSTRUCTIONS_PATH, generate_copilot_instructions(rules))
+    return {"action": "wrote"}
+
+
 def stub_project_init_yaml():
     return """name: ""
 purpose: ""
@@ -239,6 +284,7 @@ scope_in: []
 scope_out: []
 success_criteria: []
 tech_stack: TBD
+agent_rules: []
 """
 
 
@@ -333,6 +379,10 @@ def agents_skills_block(tracker_summary):
 ### Domain docs
 
 Single-context layout (`CONTEXT.md` + `docs/adr/`). See `docs/agents/domain.md`.
+
+### Project rules
+
+Agent coding rules from `project-init.yaml` (`agent_rules`). Synced into `.cursor/rules/` (Cursor) and `.github/copilot-instructions.md` (VS Code Copilot).
 
 ### Project init
 
